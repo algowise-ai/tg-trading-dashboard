@@ -1,0 +1,4184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <base href="https://algowise-ai.github.io/tg-trading-dashboard/" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>訊號 · TG Trading · FX/XAU</title>
+  <link rel="stylesheet" href="static/style.css" />
+<!-- algowise-theme-head -->
+<script>
+(function(){try{var m=localStorage.getItem("algowise-theme")||"system";
+document.documentElement.setAttribute("data-theme",m);
+var dark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+var r=m==="light"?"light":m==="dark"?"dark":(dark?"dark":"light");
+document.documentElement.setAttribute("data-theme-resolved",r);
+}catch(e){}})();
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◈</span>
+      <span>TG Trading · FX/XAU</span>
+    </div>
+    <nav>
+      <a href="index.html" class="">總覽 Dashboard</a>
+      <a href="demo.html" class="">真倉 Demo</a>
+      <a href="paper.html" class="">紙上基金</a>
+      <a href="tracker.html" class="">Tracker</a>
+      <a href="channels.html" class="">頻道 Channels</a>
+      <a href="tips.html" class="active">訊號 Tips</a>
+      <a href="api/stats.json" class="muted">API</a>
+    </nav>
+  </header>
+  <main class="container">
+    
+<h1>訊號日誌 Tip log</h1>
+
+<form class="filters" method="get" action="/tips">
+  <label>
+    Track
+    <select name="track_kind">
+      <option value="">全部</option>
+      <option value="backtest" >Backtest</option>
+      <option value="live_demo" selected>Live demo</option>
+    </select>
+  </label>
+  <label>
+    Channel
+    <select name="channel_id">
+      <option value="">全部</option>
+      
+      <option value="1" >#1 TWP VIP 🏆</option>
+      
+      <option value="2" >#2 TWP GOLD 📈</option>
+      
+      <option value="12" >#3 GOLD Snipers</option>
+      
+      <option value="3" >#4 GARY GOLD TRADER</option>
+      
+      <option value="4" >#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</option>
+      
+      <option value="5" >#8 SureShot GOLD</option>
+      
+      <option value="18" >#9 FX PROFIT SIGNAL (FREE)</option>
+      
+      <option value="19" >#10 TFXC PREMIUM</option>
+      
+      <option value="6" >#11 Sureshot FX 🎯</option>
+      
+      <option value="21" >#12 Market Makers</option>
+      
+      <option value="7" >#13 Quartz Academy 💠</option>
+      
+      <option value="23" >#14 Octa Analytics</option>
+      
+      <option value="24" >#15 TFXC SIGNALS</option>
+      
+      <option value="25" >#16 TFXC SIGNALS UK 🇬🇧 🔥</option>
+      
+      <option value="26" >#17 AamirFx_Pro ( #Father_Of_Gold )</option>
+      
+      <option value="8" >#18 Trading Central FX | Forex Signals 🌍</option>
+      
+      <option value="28" >#19 School Of Trades</option>
+      
+      <option value="31" >#22 Ben, Gold Trader</option>
+      
+      <option value="33" >#24 GTMoFx 🤴🏽 (goldtradermo)</option>
+      
+      <option value="34" >#25 GOLD SIGNALS SCALPING ® GSS</option>
+      
+      <option value="35" >#26 🌐 wσrld fσrєх rєѕєαrch 💱 ⚜</option>
+      
+      <option value="37" >#28 Trade with Pat 🆓 (FRN)</option>
+      
+      <option value="38" >#29 Liquidity Trading ™️</option>
+      
+      <option value="40" >#31 VANTAGE FOREX SIGNALS OFFICIAL</option>
+      
+      <option value="41" >#32 🌐 𝗚𝗼𝗹𝗱 | fσrεx rεsεarch 💱⚜️</option>
+      
+      <option value="9" >#36 GFR ANALYSIS FREE</option>
+      
+      <option value="46" >#37 Traders Gold Empire Forex</option>
+      
+      <option value="47" >#38 DEN GOLD MASTER</option>
+      
+      <option value="48" >#39 Gold Snipers Forex Free</option>
+      
+      <option value="49" >#40 Sureshot INDICES ⚡️</option>
+      
+      <option value="7339" >#44 ✨WFR PREMIUM ( lifetime + Monthly)✨</option>
+      
+      <option value="7340" >#45 Turbo Traders International 🌎</option>
+      
+    </select>
+  </label>
+  <label>
+    Status
+    <select name="status">
+      <option value="">全部</option>
+      
+      <option value="open" >open</option>
+      
+      <option value="hit_tp" >hit_tp</option>
+      
+      <option value="hit_sl" >hit_sl</option>
+      
+      <option value="closed" >closed</option>
+      
+      <option value="pending" >pending</option>
+      
+      <option value="cancelled" >cancelled</option>
+      
+    </select>
+  </label>
+  <label>
+    Symbol
+    <select name="symbol">
+      <option value="">全部</option>
+      
+      <option value="XAUUSD" >XAUUSD</option>
+      
+      <option value="EURUSD" >EURUSD</option>
+      
+      <option value="GBPUSD" >GBPUSD</option>
+      
+      <option value="USDJPY" >USDJPY</option>
+      
+      <option value="NAS100" >NAS100</option>
+      
+      <option value="US30" >US30</option>
+      
+    </select>
+  </label>
+  <button type="submit">篩選</button>
+  <a class="btn-link" href="tips.html">重設</a>
+</form>
+
+<section class="panel">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th><th>Track</th><th>Posted</th><th>Channel</th>
+        <th>Symbol</th><th>Side</th><th>Entry</th><th>SL</th><th>TP</th>
+        <th>Status</th><th>Pips</th><th>Notes</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td class="muted">17427</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-05 00:31:18</td>
+        <td>#36 GFR ANALYSIS FREE</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3760.2</td>
+        <td>3785.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3710.0, 3630.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -248.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17426</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 23:35:02</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3728.4</td>
+        <td>3740.4</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3726.6, 3724.8, 3716.4]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -120.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17425</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 21:58:58</td>
+        <td>#13 Quartz Academy 💠</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3710.0</td>
+        <td>3700.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3715.0, 3720.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +50.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3710-3705</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17424</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 21:53:05</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3713.7</td>
+        <td>3725.7</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3711.9, 3710.1, 3701.7]</td>
+        <td><span class="status pending">pending</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17423</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 21:47:44</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3709.1</td>
+        <td>3721.1</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3707.3, 3705.5, 3697.1]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17419</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 21:42:09</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3713.6</td>
+        <td>3725.6</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3711.8, 3710.0, 3701.6]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17421</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 21:39:49</td>
+        <td>#36 GFR ANALYSIS FREE</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3705.0</td>
+        <td>3720.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3670.0, 3600.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -150.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17418</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 21:38:10</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3706.0</td>
+        <td>3718.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3704.2, 3702.4, 3694.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17420</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 21:32:36</td>
+        <td>#26 🌐 wσrld fσrєх rєѕєαrch 💱 ⚜</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3705.0</td>
+        <td>3740.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3650.0, 3600.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -350.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17422</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 21:32:33</td>
+        <td>#44 ✨WFR PREMIUM ( lifetime + Monthly)✨</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3705.0</td>
+        <td>3740.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3650.0, 3600.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -350.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17415</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 21:21:55</td>
+        <td>#26 🌐 wσrld fσrєх rєѕєαrch 💱 ⚜</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3639.0</td>
+        <td>3660.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3618.0, 3587.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -210.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17417</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 21:20:27</td>
+        <td>#44 ✨WFR PREMIUM ( lifetime + Monthly)✨</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3639.0</td>
+        <td>3660.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3618.0, 3587.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -210.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17416</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 21:17:44</td>
+        <td>#29 Liquidity Trading ™️</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3657.04</td>
+        <td>3668.53</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3642.0, 3609.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +150.4
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17414</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 20:49:35</td>
+        <td>#36 GFR ANALYSIS FREE</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3650.0</td>
+        <td>3680.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3600.0, 3550.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -300.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17413</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 20:38:44</td>
+        <td>#40 Sureshot INDICES ⚡️</td>
+        <td>
+          USOIL
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>82.83</td>
+        <td>83.93</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[79.83]</td>
+        <td><span class="status open">open</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17412</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 19:51:43</td>
+        <td>#14 Octa Analytics</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3655.0</td>
+        <td>3687.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3623.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -320.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17411</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 19:37:04</td>
+        <td>#17 AamirFx_Pro ( #Father_Of_Gold )</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3645.0</td>
+        <td>3617.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3730.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +850.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3645-3635</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17410</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 18:09:39</td>
+        <td>#11 Sureshot FX 🎯</td>
+        <td>
+          EURNZD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>2.0139</td>
+        <td>2.0189</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[2.0039]</td>
+        <td><span class="status open">open</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17409</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 17:03:49</td>
+        <td>#12 Market Makers</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3641.0</td>
+        <td>3651.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3637.0, 3621.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3641-3646</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17407</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 16:55:44</td>
+        <td>#22 Ben, Gold Trader</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3639.0</td>
+        <td>3654.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3635.0, 3630.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3639-3649</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17408</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 16:55:42</td>
+        <td>#38 DEN GOLD MASTER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3639.0</td>
+        <td>3654.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3635.0, 3630.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3639-3649</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17406</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 16:39:05</td>
+        <td>#24 GTMoFx 🤴🏽 (goldtradermo)</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3647.0</td>
+        <td>3657.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3645.0, 3643.0, 3641.0, 3639.0, 3637.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +20.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3647-3651</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17405</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 16:25:08</td>
+        <td>#9 FX PROFIT SIGNAL (FREE)</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3646.0</td>
+        <td>3756.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3636.0, 3626.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17403</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 15:59:05</td>
+        <td>#22 Ben, Gold Trader</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3733.0</td>
+        <td>3748.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3729.0, 3725.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3733-3743</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17404</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 15:59:03</td>
+        <td>#38 DEN GOLD MASTER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3733.0</td>
+        <td>3748.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3729.0, 3725.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3733-3743</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17402</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 15:25:40</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          USOIL
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>84.23</td>
+        <td>85.64</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[82.97, 80.19]</td>
+        <td><span class="status open">open</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17399</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 14:38:16</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3652.1</td>
+        <td>3664.1</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3650.3, 3648.5, 3640.1]</td>
+        <td><span class="status pending">pending</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17392</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 14:26:11</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3644.0</td>
+        <td>3634.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3649.0, 3654.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +50.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;tp_pips=50/100;entry_range=3644-3638;tp_from_pips(pip=0.1)</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17401</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 13:49:25</td>
+        <td>#16 TFXC SIGNALS UK 🇬🇧 🔥</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3652.6</td>
+        <td>3666.6</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3650.5, 3648.4, 3638.6]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +21.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17400</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 13:49:25</td>
+        <td>#15 TFXC SIGNALS</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3652.6</td>
+        <td>3666.6</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3650.5, 3648.4, 3638.6]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +21.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17398</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 13:49:02</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3652.6</td>
+        <td>3666.6</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3650.5, 3648.4, 3638.6]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +21.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17397</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 13:30:21</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3663.4</td>
+        <td>3649.4</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3665.5, 3667.6, 3677.4]</td>
+        <td><span class="status pending">pending</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17396</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 13:30:01</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3663.4</td>
+        <td>3651.4</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3665.2, 3667.0, 3675.4]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -120.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17395</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 13:13:30</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3670.6</td>
+        <td>3658.6</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3672.4, 3674.2, 3682.6]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -120.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17394</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 13:08:59</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3671.7</td>
+        <td>3659.7</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3673.5, 3675.3, 3683.7]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -120.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17393</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 12:36:12</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          AUDUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>0.663</td>
+        <td>0.6665</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[0.6598, 0.6559]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +32.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17390</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 11:18:50</td>
+        <td>#8 SureShot GOLD</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3694.98</td>
+        <td>3704.98</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3674.98]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +200.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17389</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 11:08:05</td>
+        <td>#8 SureShot GOLD</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3703.56</td>
+        <td>3693.56</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3723.56]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17391</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 11:03:23</td>
+        <td>#25 GOLD SIGNALS SCALPING ® GSS</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3700.0</td>
+        <td>3723.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3697.0, 3694.0, 3691.0, 3688.0, 3685.0, 3682.0, 3679.0, 3676.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +30.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3700-3708</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17388</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 01:15:08</td>
+        <td>#36 GFR ANALYSIS FREE</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3747.5</td>
+        <td>3768.5</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3733.0, 3700.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +145.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17387</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 01:14:41</td>
+        <td>#36 GFR ANALYSIS FREE</td>
+        <td>
+          XAGUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>46.28</td>
+        <td>46.75</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[45.8, 44.65]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +48.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17386</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 00:31:07</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3750.0</td>
+        <td>3770.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3735.0, 3715.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +150.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17385</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-04 00:05:06</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3764.4</td>
+        <td>3776.4</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3762.6, 3760.8, 3752.4]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17384</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 23:12:58</td>
+        <td>#29 Liquidity Trading ™️</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3762.27</td>
+        <td>3784.35</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3748.0, 3697.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +142.7
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17383</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 22:57:21</td>
+        <td>#38 DEN GOLD MASTER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3754.0</td>
+        <td>3750.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3768.0, 3774.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +140.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17382</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 22:00:24</td>
+        <td>#40 Sureshot INDICES ⚡️</td>
+        <td>
+          USOIL
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>85.88</td>
+        <td>84.78</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[88.88]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -110.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17381</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 21:42:06</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3767.0</td>
+        <td>3777.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3757.0, 3747.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;tp_pips=100/200;entry_range=3767-3775;tp_from_pips(pip=0.1)</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17380</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 21:08:51</td>
+        <td>#36 GFR ANALYSIS FREE</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3753.5</td>
+        <td>3772.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3715.0, 3650.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -185.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17378</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 20:57:54</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3754.0</td>
+        <td>3764.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3749.0, 3744.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;tp_pips=50/100;entry_range=3754-3762;tp_from_pips(pip=0.1)</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17379</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 20:50:24</td>
+        <td>#25 GOLD SIGNALS SCALPING ® GSS</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3755.0</td>
+        <td>3778.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3752.0, 3749.0, 3746.0, 3743.0, 3740.0, 3737.0, 3734.0, 3731.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +30.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3755-3763</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17377</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 20:25:58</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3747.7</td>
+        <td>3762.7</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3745.4, 3743.2, 3732.7]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -150.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17376</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 20:25:28</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3753.9</td>
+        <td>3768.9</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3751.7, 3749.4, 3738.9]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +22.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17375</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 20:25:13</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3755.8</td>
+        <td>3770.8</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3753.6, 3751.3, 3740.8]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +22.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17374</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 20:14:53</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3728.5</td>
+        <td>3743.5</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3726.2, 3724.0, 3713.5]</td>
+        <td><span class="status pending">pending</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17373</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 20:12:35</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3726.5</td>
+        <td>3741.5</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3724.2, 3722.0, 3711.5]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -150.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17371</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 20:00:40</td>
+        <td>#13 Quartz Academy 💠</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3736.0</td>
+        <td>3746.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3731.0, 3726.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +50.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3736-3741</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17370</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 19:56:54</td>
+        <td>#12 Market Makers</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3736.5</td>
+        <td>3751.5</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3732.5, 3716.5]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3736.5-3741.5</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17372</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 19:54:05</td>
+        <td>#37 Traders Gold Empire Forex</td>
+        <td>
+          EURAUD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>1.63676</td>
+        <td>1.63097</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[1.64163, 1.65165]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -57.9
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17368</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 19:46:48</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          EURAUD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>1.6363</td>
+        <td>1.631</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[1.6417, 1.6514]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -53.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17369</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 19:46:13</td>
+        <td>#14 Octa Analytics</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3725.0</td>
+        <td>3764.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3686.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -390.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17366</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 18:50:23</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3728.2</td>
+        <td>3745.2</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3725.6, 3723.1, 3711.2]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -170.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17367</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 18:36:35</td>
+        <td>#36 GFR ANALYSIS FREE</td>
+        <td>
+          GBPUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>1.2981</td>
+        <td>1.2952</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -29.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17364</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 18:07:33</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3716.0</td>
+        <td>3731.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3713.8, 3711.5, 3701.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +22.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17365</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 17:58:44</td>
+        <td>#26 🌐 wσrld fσrєх rєѕєαrch 💱 ⚜</td>
+        <td>
+          BTCUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>61700.0</td>
+        <td>64800.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[58700.0, 55100.0]</td>
+        <td><span class="status pending">pending</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17363</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 17:50:29</td>
+        <td>#2 TWP GOLD 📈</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3684.19</td>
+        <td>3691.53</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3680.51, 3669.52]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +36.8
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17362</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 17:19:22</td>
+        <td>#9 FX PROFIT SIGNAL (FREE)</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3660.0</td>
+        <td>3650.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3665.0, 3675.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +50.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3660-3655</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17361</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 16:51:53</td>
+        <td>#31 VANTAGE FOREX SIGNALS OFFICIAL</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3654.0</td>
+        <td>3644.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3656.0, 3658.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +20.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3654-3647</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17359</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 16:50:15</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3657.0</td>
+        <td>3667.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3652.0, 3647.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;tp_pips=50/100;entry_range=3657-3665;tp_from_pips(pip=0.1)</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17360</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 16:50:10</td>
+        <td>#31 VANTAGE FOREX SIGNALS OFFICIAL</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3652.0</td>
+        <td>3642.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3654.0, 3656.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +20.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17358</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 16:25:42</td>
+        <td>#45 Turbo Traders International 🌎</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3655.0</td>
+        <td>3640.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3659.0, 3663.0, 3670.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17354</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 16:16:29</td>
+        <td>#2 TWP GOLD 📈</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3651.53</td>
+        <td>3644.39</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3655.08, 3663.2]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +35.5
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17355</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 16:03:03</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3663.2</td>
+        <td>3648.2</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3665.4, 3667.7, 3678.2]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -150.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17357</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 16:00:51</td>
+        <td>#24 GTMoFx 🤴🏽 (goldtradermo)</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3662.9</td>
+        <td>3652.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3665.0, 3667.0, 3669.0, 3671.0, 3673.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +21.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3662.9-3659</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17356</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 16:00:24</td>
+        <td>#22 Ben, Gold Trader</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3662.5</td>
+        <td>3648.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3666.5, 3669.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -145.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3662.5-3652.5</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17353</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 15:54:29</td>
+        <td>#19 School Of Trades</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3660.0</td>
+        <td>3645.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3670.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3660-3650</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17352</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 15:48:24</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3661.0</td>
+        <td>3651.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3671.0, 3681.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;tp_pips=100/200;entry_range=3661-3654;tp_from_pips(pip=0.1)</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17351</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 15:23:52</td>
+        <td>#29 Liquidity Trading ™️</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3687.25</td>
+        <td>3702.71</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3669.0, 3636.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +182.5
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17350</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 14:55:38</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3685.0</td>
+        <td>3696.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3683.3, 3681.7, 3674.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +17.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17349</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 14:34:11</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3668.5</td>
+        <td>3683.5</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3666.2, 3664.0, 3653.5]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -150.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17348</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 14:29:36</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3664.2</td>
+        <td>3679.2</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3661.9, 3659.7, 3649.2]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -150.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17347</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 14:05:05</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          US30
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>51049.0</td>
+        <td>51149.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[50908.0, 50702.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +141.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17343</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 14:03:01</td>
+        <td>#2 TWP GOLD 📈</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3643.9</td>
+        <td>3636.6</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3647.55, 3654.85]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +36.5
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17345</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 13:57:11</td>
+        <td>#26 🌐 wσrld fσrєх rєѕєαrch 💱 ⚜</td>
+        <td>
+          GBPJPY
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>208.65</td>
+        <td>208.05</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[209.35, 210.42]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -60.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17346</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 13:56:44</td>
+        <td>#44 ✨WFR PREMIUM ( lifetime + Monthly)✨</td>
+        <td>
+          GBPJPY
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>208.65</td>
+        <td>208.05</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[209.35, 210.42]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -60.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17344</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 13:51:01</td>
+        <td>#11 Sureshot FX 🎯</td>
+        <td>
+          GBPJPY
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>208.7</td>
+        <td>208.2</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[209.7]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -50.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17341</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 13:42:00</td>
+        <td>#15 TFXC SIGNALS</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3650.9</td>
+        <td>3639.9</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3652.6, 3654.2, 3661.9]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +17.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17342</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 13:41:58</td>
+        <td>#16 TFXC SIGNALS UK 🇬🇧 🔥</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3650.9</td>
+        <td>3639.9</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3652.6, 3654.2, 3661.9]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +17.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17340</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 13:41:30</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3650.9</td>
+        <td>3639.9</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3652.6, 3654.2, 3661.9]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +17.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17339</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 13:37:13</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          BTCUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>5972.0</td>
+        <td>6064.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[5800.0, 5538.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -92.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17338</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 12:49:21</td>
+        <td>#1 TWP VIP 🏆</td>
+        <td>
+          USDCAD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>1.42729</td>
+        <td>1.42866</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[1.4266, 1.42523]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +6.9
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17337</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 11:53:23</td>
+        <td>#25 GOLD SIGNALS SCALPING ® GSS</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3670.0</td>
+        <td>3648.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3673.0, 3676.0, 3679.0, 3682.0, 3685.0, 3688.0, 3691.0, 3694.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +30.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3670-3663</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17336</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 10:06:11</td>
+        <td>#8 SureShot GOLD</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3663.13</td>
+        <td>3673.13</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3643.13]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17335</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-03 01:55:15</td>
+        <td>#38 DEN GOLD MASTER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3641.0</td>
+        <td>3637.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3655.0, 3660.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +140.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17334</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 23:45:26</td>
+        <td>#29 Liquidity Trading ™️</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3659.56</td>
+        <td>3671.08</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3639.0, 3605.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +205.6
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17332</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 22:39:15</td>
+        <td>#26 🌐 wσrld fσrєх rєѕєαrch 💱 ⚜</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3643.0</td>
+        <td>3629.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3660.0, 3680.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +170.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17333</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 22:39:10</td>
+        <td>#44 ✨WFR PREMIUM ( lifetime + Monthly)✨</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3643.0</td>
+        <td>3629.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3660.0, 3680.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +170.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17329</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:58:11</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3668.0</td>
+        <td>3698.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3640.0, 3573.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +280.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17331</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:52:37</td>
+        <td>#38 DEN GOLD MASTER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3664.0</td>
+        <td>3679.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3660.0, 3655.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3664-3675</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17330</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:49:28</td>
+        <td>#36 GFR ANALYSIS FREE</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3679.0</td>
+        <td>3695.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3645.0, 3600.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +340.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17325</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:47:56</td>
+        <td>#26 🌐 wσrld fσrєх rєѕєαrch 💱 ⚜</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3681.0</td>
+        <td>3705.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3600.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -240.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok;tp_pruned_wrong_side=1</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17328</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:47:52</td>
+        <td>#44 ✨WFR PREMIUM ( lifetime + Monthly)✨</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3681.0</td>
+        <td>3705.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3600.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -240.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok;tp_pruned_wrong_side=1</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17326</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:45:49</td>
+        <td>#36 GFR ANALYSIS FREE</td>
+        <td>
+          AUDUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>0.6626</td>
+        <td>0.6638</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[0.661, 0.6587]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -12.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17322</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:45:10</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          USOIL
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>87.75</td>
+        <td>88.91</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[86.5, 84.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +125.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17323</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:39:21</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3663.2</td>
+        <td>3675.2</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3661.4, 3659.6, 3651.2]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -120.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17324</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:37:43</td>
+        <td>#19 School Of Trades</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3660.0</td>
+        <td>3680.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3650.0, 3640.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -200.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3660-3670</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17327</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:33:03</td>
+        <td>#37 Traders Gold Empire Forex</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3653.0</td>
+        <td>3678.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3625.0, 3580.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -250.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17319</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:23:43</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3645.0</td>
+        <td>3635.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3655.0, 3665.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;tp_pips=100/200;entry_range=3645-3640;tp_from_pips(pip=0.1)</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17321</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:12:21</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3630.7</td>
+        <td>3618.7</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3632.5, 3634.3, 3642.7]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17320</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:11:19</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3634.6</td>
+        <td>3622.6</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3636.4, 3638.2, 3646.6]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17317</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 21:06:49</td>
+        <td>#24 GTMoFx 🤴🏽 (goldtradermo)</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3634.5</td>
+        <td>3624.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3637.0, 3639.0, 3641.0, 3643.0, 3645.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +25.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3634.5-3630</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17318</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 20:58:09</td>
+        <td>#31 VANTAGE FOREX SIGNALS OFFICIAL</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3640.0</td>
+        <td>3634.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3644.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -60.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3640-3637</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17316</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 20:51:14</td>
+        <td>#37 Traders Gold Empire Forex</td>
+        <td>
+          GBPUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>1.30324</td>
+        <td>1.30973</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[1.29563, 1.28224]</td>
+        <td><span class="status open">open</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17315</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 20:50:44</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          GBPJPY
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>210.13</td>
+        <td>210.88</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[209.16, 206.86]</td>
+        <td><span class="status open">open</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17314</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 20:45:25</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          GBPUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>1.3025</td>
+        <td>1.3094</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[1.295, 1.279]</td>
+        <td><span class="status open">open</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17313</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 20:28:32</td>
+        <td>#44 ✨WFR PREMIUM ( lifetime + Monthly)✨</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3654.0</td>
+        <td>3672.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3620.0, 3590.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -180.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17310</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 20:28:17</td>
+        <td>#26 🌐 wσrld fσrєх rєѕєαrch 💱 ⚜</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3654.0</td>
+        <td>3672.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3620.0, 3590.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -180.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17309</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 20:22:50</td>
+        <td>#26 🌐 wσrld fσrєх rєѕєαrch 💱 ⚜</td>
+        <td>
+          XAGUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>44.14</td>
+        <td>44.55</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[43.5, 42.7]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -41.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17312</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 20:22:47</td>
+        <td>#44 ✨WFR PREMIUM ( lifetime + Monthly)✨</td>
+        <td>
+          XAGUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>44.14</td>
+        <td>44.55</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[43.5, 42.7]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -41.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17311</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 20:18:55</td>
+        <td>#37 Traders Gold Empire Forex</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3652.0</td>
+        <td>3678.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3625.0, 3580.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -260.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17308</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 20:11:28</td>
+        <td>#13 Quartz Academy 💠</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3634.0</td>
+        <td>3644.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3629.0, 3624.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3634-3639</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17307</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 18:32:58</td>
+        <td>#14 Octa Analytics</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3628.0</td>
+        <td>3588.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3668.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +400.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17304</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 18:23:10</td>
+        <td>#11 Sureshot FX 🎯</td>
+        <td>
+          AUDUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>0.6627</td>
+        <td>0.6577</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[0.6727]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -50.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17306</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 18:14:35</td>
+        <td>#37 Traders Gold Empire Forex</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3626.0</td>
+        <td>3650.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3610.0, 3580.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -240.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17305</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 18:13:49</td>
+        <td>#37 Traders Gold Empire Forex</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3625.0</td>
+        <td>3650.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3610.0, 3580.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -250.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17303</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 16:32:34</td>
+        <td>#40 Sureshot INDICES ⚡️</td>
+        <td>
+          US30
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>50997.9</td>
+        <td>50887.9</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[51297.9]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +300.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17302</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 16:29:46</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3626.0</td>
+        <td>3645.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3610.0, 3585.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -190.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17300</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 16:22:15</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3616.0</td>
+        <td>3626.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3608.0, 3598.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3616-3622</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17301</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 16:21:32</td>
+        <td>#24 GTMoFx 🤴🏽 (goldtradermo)</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3618.0</td>
+        <td>3608.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3620.0, 3622.0, 3624.0, 3626.0, 3628.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +20.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3618-3614</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17299</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 16:08:35</td>
+        <td>#31 VANTAGE FOREX SIGNALS OFFICIAL</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3618.0</td>
+        <td>3628.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3616.0, 3614.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +20.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3618-3625</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17298</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 16:06:59</td>
+        <td>#31 VANTAGE FOREX SIGNALS OFFICIAL</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3618.7</td>
+        <td>3628.7</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3616.7, 3614.7]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +20.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17296</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 16:04:23</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3618.0</td>
+        <td>3628.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3608.0, 3598.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3618-3625</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17297</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 16:03:06</td>
+        <td>#19 School Of Trades</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3618.0</td>
+        <td>3634.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3608.0, 3598.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -160.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3618-3628</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17295</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 15:53:40</td>
+        <td>#22 Ben, Gold Trader</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3609.5</td>
+        <td>3595.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3613.5, 3617.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3609.5-3599.5</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17294</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 15:49:59</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3613.0</td>
+        <td>3631.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3585.0, 3550.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -180.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17293</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 15:16:59</td>
+        <td>#1 TWP VIP 🏆</td>
+        <td>
+          USDCAD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>1.4245</td>
+        <td>1.42355</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[1.42497, 1.42608]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +4.7
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17291</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 14:39:45</td>
+        <td>#8 SureShot GOLD</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3609.61</td>
+        <td>3599.61</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3629.61]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +200.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17292</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 14:28:53</td>
+        <td>#25 GOLD SIGNALS SCALPING ® GSS</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3605.0</td>
+        <td>3585.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3608.0, 3611.0, 3614.0, 3617.0, 3620.0, 3623.0, 3626.0, 3629.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +30.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3605-3600</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17290</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 14:10:56</td>
+        <td>#19 School Of Trades</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3600.0</td>
+        <td>3615.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3590.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -150.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3600-3610</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17289</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 14:03:38</td>
+        <td>#12 Market Makers</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3602.0</td>
+        <td>3612.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3598.0, 3582.0]</td>
+        <td><span class="status pending">pending</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3602-3607</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17284</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 13:31:48</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3615.0</td>
+        <td>3625.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3605.0, 3595.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3615-3620</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17287</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 13:30:36</td>
+        <td>#15 TFXC SIGNALS</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3614.1</td>
+        <td>3626.1</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3612.3, 3610.5, 3602.1]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17288</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 13:30:35</td>
+        <td>#16 TFXC SIGNALS UK 🇬🇧 🔥</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3614.1</td>
+        <td>3626.1</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3612.3, 3610.5, 3602.1]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17286</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 13:29:06</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3614.1</td>
+        <td>3626.1</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3612.3, 3610.5, 3602.1]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17285</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 13:29:00</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3613.2</td>
+        <td>3625.2</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3611.4, 3609.6, 3601.2]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17283</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 13:26:42</td>
+        <td>#2 TWP GOLD 📈</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3613.89</td>
+        <td>3621.12</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3610.31, 3603.08]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +35.8
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17282</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 13:00:46</td>
+        <td>#12 Market Makers</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3602.0</td>
+        <td>3612.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3598.0, 3582.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3602-3607</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17281</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 01:45:51</td>
+        <td>#38 DEN GOLD MASTER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3602.5</td>
+        <td>3616.7</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3598.5, 3593.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3602.5-3612.5</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17280</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-02 00:15:13</td>
+        <td>#38 DEN GOLD MASTER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3601.7</td>
+        <td>3616.7</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3597.7, 3593.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3601.7-3611.7</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17279</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 23:43:54</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3608.5</td>
+        <td>3596.5</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3610.3, 3612.1, 3620.5]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17276</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 22:43:40</td>
+        <td>#29 Liquidity Trading ™️</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3651.9</td>
+        <td>3667.37</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3632.0, 3587.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +199.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17277</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 22:42:35</td>
+        <td>#36 GFR ANALYSIS FREE</td>
+        <td>
+          AUDUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>0.6644</td>
+        <td>0.666</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[0.6625, 0.6595]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +19.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17275</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 22:34:38</td>
+        <td>#2 TWP GOLD 📈</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3629.56</td>
+        <td>3622.53</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3633.1, 3641.8]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +35.4
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17278</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 22:32:56</td>
+        <td>#45 Turbo Traders International 🌎</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3629.0</td>
+        <td>3614.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3633.0, 3638.0, 3645.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17274</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 22:10:10</td>
+        <td>#13 Quartz Academy 💠</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3637.0</td>
+        <td>3627.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3642.0, 3647.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +50.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3637-3632</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17273</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 21:52:48</td>
+        <td>#39 Gold Snipers Forex Free</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3653.0</td>
+        <td>3670.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3624.0, 3587.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +290.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17270</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 21:43:37</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3645.0</td>
+        <td>3635.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3655.0, 3666.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3645-3639</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17272</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 21:41:11</td>
+        <td>#19 School Of Trades</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3645.0</td>
+        <td>3630.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3655.0, 3665.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -150.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3645-3635</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17271</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 21:34:01</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3652.1</td>
+        <td>3638.1</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3654.2, 3656.3, 3666.1]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -140.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17268</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 21:29:17</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3653.5</td>
+        <td>3639.5</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3655.6, 3657.7, 3667.5]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -140.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17269</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 21:18:56</td>
+        <td>#19 School Of Trades</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3660.0</td>
+        <td>3645.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3670.0, 3680.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -150.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3660-3650</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17267</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 21:02:08</td>
+        <td>#19 School Of Trades</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3669.0</td>
+        <td>3686.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3660.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +90.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3669-3680</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17265</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 20:45:58</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3663.2</td>
+        <td>3675.2</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3661.4, 3659.6, 3651.2]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17264</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 20:45:23</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3664.3</td>
+        <td>3676.3</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3662.5, 3660.7, 3652.3]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17266</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 20:41:19</td>
+        <td>#13 Quartz Academy 💠</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3668.0</td>
+        <td>3658.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3673.0, 3678.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3668-3663</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17262</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 20:20:21</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3664.0</td>
+        <td>3654.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[4670.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3664-3658</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17263</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 20:19:16</td>
+        <td>#13 Quartz Academy 💠</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3666.0</td>
+        <td>3676.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3661.0, 3656.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3666-3671</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17260</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 20:16:19</td>
+        <td>#26 🌐 wσrld fσrєх rєѕєαrch 💱 ⚜</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3649.5</td>
+        <td>3644.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3657.0, 3670.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -55.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17261</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 20:15:42</td>
+        <td>#44 ✨WFR PREMIUM ( lifetime + Monthly)✨</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3649.5</td>
+        <td>3644.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3657.0, 3670.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -55.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17259</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 20:14:41</td>
+        <td>#1 TWP VIP 🏆</td>
+        <td>
+          AUDCAD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>0.95034</td>
+        <td>0.95155</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[0.94973, 0.94756]</td>
+        <td><span class="status cancelled">cancelled</span></td>
+        <td class="pos">
+          +0.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17258</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 19:41:07</td>
+        <td>#37 Traders Gold Empire Forex</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3670.0</td>
+        <td>3693.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3648.0, 3620.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +220.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17257</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 19:34:12</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3665.1</td>
+        <td>3679.1</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3663.0, 3660.9, 3651.1]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +21.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17255</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 19:16:34</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3662.4</td>
+        <td>3676.4</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3660.3, 3658.2, 3648.4]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +21.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17256</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 18:58:02</td>
+        <td>#14 Octa Analytics</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3654.0</td>
+        <td>3694.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3614.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +400.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17253</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 18:46:22</td>
+        <td>#3 GOLD Snipers</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3653.0</td>
+        <td>3665.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3648.0, 3643.0, 3638.0, 3618.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -120.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3653-55</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17254</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 18:31:01</td>
+        <td>#37 Traders Gold Empire Forex</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3655.0</td>
+        <td>3678.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3635.0, 3620.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +200.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17252</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 18:28:19</td>
+        <td>#7 𝐅𝐨𝐫𝐞𝐱 𝐀𝐝𝐯𝐚𝐧𝐜𝐞 🎖</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3653.0</td>
+        <td>3678.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3620.0, 3560.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +330.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17251</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 17:21:45</td>
+        <td>#31 VANTAGE FOREX SIGNALS OFFICIAL</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3656.6</td>
+        <td>3666.6</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3654.6, 3652.6]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +20.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17250</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 17:12:37</td>
+        <td>#31 VANTAGE FOREX SIGNALS OFFICIAL</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3655.8</td>
+        <td>3665.8</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3653.8, 3651.8]</td>
+        <td><span class="status pending">pending</span></td>
+        <td class="muted">
+          —
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17249</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 17:08:39</td>
+        <td>#31 VANTAGE FOREX SIGNALS OFFICIAL</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3656.0</td>
+        <td>3666.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3654.0, 3652.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +20.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3656-3663</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17248</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 16:55:11</td>
+        <td>#2 TWP GOLD 📈</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3654.8</td>
+        <td>3662.04</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3651.17, 3639.79]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +36.3
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17247</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 16:39:52</td>
+        <td>#40 Sureshot INDICES ⚡️</td>
+        <td>
+          USOIL
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>84.36</td>
+        <td>83.26</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[87.36]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -110.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17245</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 16:26:54</td>
+        <td>#11 Sureshot FX 🎯</td>
+        <td>
+          GBPJPY
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>208.77</td>
+        <td>209.27</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[207.77]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -50.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17246</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 16:15:53</td>
+        <td>#12 Market Makers</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3643.5</td>
+        <td>3633.5</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3647.5, 3664.5]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3643.5-3638.5</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17244</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 16:06:54</td>
+        <td>#24 GTMoFx 🤴🏽 (goldtradermo)</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3648.2</td>
+        <td>3638.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3650.0, 3652.0, 3654.0, 3656.0, 3658.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +18.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3648.2-3644</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17242</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 15:57:33</td>
+        <td>#26 🌐 wσrld fσrєх rєѕєαrch 💱 ⚜</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3652.5</td>
+        <td>3663.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3640.0, 3627.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -105.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17243</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 15:56:47</td>
+        <td>#44 ✨WFR PREMIUM ( lifetime + Monthly)✨</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3652.5</td>
+        <td>3663.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3640.0, 3627.0]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -105.0
+        </td>
+        <td class="muted">tg_auto;order=limit;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17240</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 15:33:06</td>
+        <td>#9 FX PROFIT SIGNAL (FREE)</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3638.0</td>
+        <td>3628.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3643.0, 3653.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +50.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3638-3633</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17241</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 15:24:52</td>
+        <td>#19 School Of Trades</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3637.0</td>
+        <td>3620.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3647.0, 3657.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3637-3627</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17238</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 14:40:55</td>
+        <td>#22 Ben, Gold Trader</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3640.7</td>
+        <td>3655.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3636.7, 3630.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3640.7-3650.7</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17239</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 14:40:49</td>
+        <td>#38 DEN GOLD MASTER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3640.7</td>
+        <td>3655.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3636.7, 3630.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3640.7-3650.7</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17237</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 14:12:53</td>
+        <td>#12 Market Makers</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3629.5</td>
+        <td>3639.5</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3625.5, 3609.5]</td>
+        <td><span class="status hit_sl">hit_sl</span></td>
+        <td class="neg">
+          -100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3629.5-3634.5</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17236</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 14:06:50</td>
+        <td>#4 GARY GOLD TRADER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="pos">BUY</td>
+        <td>3626.0</td>
+        <td>3616.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3636.0, 3650.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +100.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3626-3620</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17234</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 13:35:01</td>
+        <td>#15 TFXC SIGNALS</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3641.9</td>
+        <td>3655.9</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3639.8, 3637.7, 3627.9]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +21.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17235</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 13:35:00</td>
+        <td>#16 TFXC SIGNALS UK 🇬🇧 🔥</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3641.9</td>
+        <td>3655.9</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3639.8, 3637.7, 3627.9]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +21.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17233</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 13:34:31</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3641.0</td>
+        <td>3655.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3638.9, 3636.8, 3627.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +21.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17232</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 13:34:14</td>
+        <td>#10 TFXC PREMIUM</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3641.9</td>
+        <td>3655.9</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3639.8, 3637.7, 3627.9]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +21.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17231</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 09:25:14</td>
+        <td>#25 GOLD SIGNALS SCALPING ® GSS</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3610.0</td>
+        <td>3633.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3607.0, 3604.0, 3601.0, 3598.0, 3595.0, 3592.0, 3589.0, 3586.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +30.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3610-3618</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17230</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 02:04:13</td>
+        <td>#38 DEN GOLD MASTER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3638.3</td>
+        <td>3652.3</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3634.3, 3630.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3638.3-3648.3</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17229</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 01:51:09</td>
+        <td>#36 GFR ANALYSIS FREE</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3633.0</td>
+        <td>3653.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3608.0, 3568.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +250.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok</td>
+      </tr>
+      
+      <tr>
+        <td class="muted">17228</td>
+        <td><span class="tag live-tag">live_demo</span></td>
+        <td>2026-12-01 00:35:14</td>
+        <td>#38 DEN GOLD MASTER</td>
+        <td>
+          XAUUSD
+          
+        </td>
+        <td class="neg">SELL</td>
+        <td>3630.0</td>
+        <td>3645.0</td>
+        <td class="muted" style="max-width:8rem;overflow:hidden;text-overflow:ellipsis;">[3626.0, 3620.0]</td>
+        <td><span class="status hit_tp">hit_tp</span></td>
+        <td class="pos">
+          +40.0
+        </td>
+        <td class="muted">tg_auto;order=market;parse=ok;entry_range=3630-3640</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</section>
+
+  </main>
+  <footer class="footer">
+    Phase 1 · Backtest ≠ Live demo · 唔會混統計 · SQLite · GitHub Pages snapshot · paper only · 無實盤下單
+  </footer>
+  <script src="static/sort-table.js" defer></script>
+<!-- algowise-theme -->
+<script src="static/algowise-theme.js" defer></script>
+</body>
+</html>
